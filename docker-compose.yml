@@ -25,6 +25,8 @@ services:
       API_PORT: 4000
       DATABASE_URL: postgresql://hirequilt:hirequilt@postgres:5432/hirequilt
       WEB_ORIGIN: http://localhost:3000
+      ALLOW_DEV_IDENTITY: ${ALLOW_DEV_IDENTITY:-false}
+      RESUME_STORAGE_DIR: /data/private/resumes
     ports:
       - "${API_HOST_PORT:-4000}:4000"
     healthcheck:
@@ -35,6 +37,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    volumes:
+      - hirequilt-resumes:/data/private/resumes
 
   web:
     build:
@@ -54,3 +58,4 @@ services:
 
 volumes:
   hirequilt-postgres:
+  hirequilt-resumes:
