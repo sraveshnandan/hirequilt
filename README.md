@@ -26,14 +26,16 @@ This repository is the clean product foundation. The first implementation milest
 
 See [PRODUCT.md](PRODUCT.md) for the product contract and [docs/validation.md](docs/validation.md) for the market-validation thesis.
 
+The technical topology is documented in [docs/architecture.md](docs/architecture.md), and the build order with exit criteria is in [docs/implementation-plan.md](docs/implementation-plan.md).
+
 ## Why the name
 
 “HireQuilt” describes the product’s job: weave a candidate’s evidence, opportunities, and application actions into one coherent fabric. The name has no exact match in the GitHub repository search or web search checked on 15 December 2026; that is not legal or trademark clearance.
 
-## Planned stack
+## Initial stack
 
-The implementation will use the same proven foundations as Scout where they are a fit: Next.js App Router, TypeScript, Appwrite persistence, Gemini structured generation, background jobs, and a human-controlled cloud-browser handoff. These are planned dependencies, not yet installed in this repository.
+The initial repository uses Next.js App Router for the frontend, Fastify and TypeScript for the backend, PostgreSQL with Drizzle for persistence, Zod for shared contracts, and Docker Compose for local service orchestration. AI, authentication, job-source adapters, and browser assistance will be added behind the phased boundaries in the implementation plan.
 
 ## Development
 
-The first code scaffold will be added after the product contract is accepted. Until then, keep this repository documentation-first and do not add autonomous application submission behavior.
+Install dependencies with `pnpm install`, copy `.env.example` to `.env`, then run `pnpm dev` for the web and API or `docker compose up --build` for the full local topology. Postgres remains private to the Compose network by default; use `API_HOST_PORT` and `WEB_HOST_PORT` if local ports are occupied.

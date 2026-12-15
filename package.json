@@ -1,0 +1,15 @@
+{
+  "name": "hirequilt",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @hirequilt/web --filter @hirequilt/api dev",
+    "build": "pnpm --recursive --if-present build",
+    "lint": "pnpm --recursive --if-present lint",
+    "typecheck": "pnpm --recursive --if-present typecheck",
+    "db:generate": "pnpm --filter @hirequilt/api db:generate",
+    "db:migrate": "pnpm --filter @hirequilt/api db:migrate",
+    "verify": "pnpm run typecheck && pnpm run lint && pnpm run build"
+  }
+}
