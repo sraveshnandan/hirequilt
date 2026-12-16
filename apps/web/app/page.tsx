@@ -29,9 +29,9 @@ export default function HomePage() {
             HireQuilt connects your resume evidence to credible opportunities, explains the fit,
             and keeps you in control of every application decision.
           </p>
-          <a className="primary-action" href="#workflow">
+          <Link className="primary-action" href="/profile">
             Start with your resume <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
           <p className="action-note">No auto-submit. No invented experience. No hidden browser activity.</p>
         </div>
 

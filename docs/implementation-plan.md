@@ -22,6 +22,14 @@ Exit criteria:
 
 ## Phase 1 — candidate identity and resume evidence
 
+Current implementation in this phase branch:
+
+- Editable candidate profile API and `/profile` workspace.
+- Private PDF/DOCX storage metadata with checksum, size/type limits, content-signature checks, and deletion.
+- Profile export and deletion paths.
+- Development-only owner header for local testing; production requests fail closed until a real session provider is added.
+- Resume parsing remains explicitly `pending` and cannot invent evidence.
+
 Build:
 
 - Authentication and session boundary.
